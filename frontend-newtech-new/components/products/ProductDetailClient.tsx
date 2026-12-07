@@ -370,7 +370,7 @@ export default function ProductDetailClient({ product }: { product: ProductDetai
 
           /* Hero band â€” shorter on mobile */
           .pd-hero-band {
-            height: 100px !important;
+            height: 120px !important;
             padding-top: 0 !important;
             margin-bottom: 2rem;
           }
@@ -525,7 +525,7 @@ export default function ProductDetailClient({ product }: { product: ProductDetai
 
       <div className="pd-root">
         {/* Marquee band */}
-        <div className="pd-hero-band h-[230px] pt-38 flex items-center bg-[#0B2545]">
+        <div className="pd-hero-band h-[230px] flex items-center bg-[#0B2545]">
           <div className="pd-marquee" aria-hidden>
             {[...Array(8)].map((_, i) => (
               <span className="text-blue-500" key={i}>

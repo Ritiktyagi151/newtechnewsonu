@@ -28,14 +28,14 @@ export default function ProductCard({ product }: { product: ProductCardData }) {
         transition={{ duration: 0.4, ease: "easeOut" }}
         className="group relative bg-zinc-900/40 border border-white/5 rounded-[2.5rem] overflow-hidden backdrop-blur-md hover:border-blue-500/40 transition-all duration-500"
       >
-        <div className="relative h-72 overflow-hidden p-5">
+        <div className="relative h-52 sm:h-64 lg:h-72 overflow-hidden p-4 sm:p-5">
           <div className="absolute inset-0 bg-gradient-to-t from-[#0B2545] via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity z-10" />
           <img 
             src={displayImage}
             loading="lazy"
             decoding="async" 
             alt={product.image ? product.imageAlt ?? product.name : ""}
-            className="w-full h-full object-fill rounded-[2rem] group-hover:scale-110 transition-transform duration-1000"
+            className="w-full h-full object-contain rounded-[2rem] group-hover:scale-105 transition-transform duration-700"
             onError={({ currentTarget }) => {
               if (currentTarget.getAttribute("src") !== fallbackImage) {
                 currentTarget.alt = "";
@@ -48,9 +48,9 @@ export default function ProductCard({ product }: { product: ProductCardData }) {
           </div> */}
         </div>
 
-        <div className="p-8 pt-2 space-y-4">
+        <div className="p-5 sm:p-8 pt-2 space-y-4">
           <div className="space-y-2">
-            <h3 className="text-2xl font-black text-white group-hover:text-blue-500 transition-colors uppercase italic tracking-tighter leading-none">
+            <h3 className="text-lg sm:text-2xl font-black text-white group-hover:text-blue-500 transition-colors uppercase italic tracking-tighter leading-tight">
               {product.name}
             </h3>
             <p className="text-gray-500 text-xs line-clamp-2 font-bold uppercase tracking-wider leading-relaxed">

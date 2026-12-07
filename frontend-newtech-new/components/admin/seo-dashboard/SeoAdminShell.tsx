@@ -179,7 +179,8 @@ export default function SeoAdminShell({
   embedded = false,
   initialSection = "dashboard",
 }: SeoAdminShellProps) {
-  const persistedState = getPersistedState();
+  const [persistedState, setPersistedState] = useState<PersistedState | null>(null);
+  const [hasLoadedPersistedState, setHasLoadedPersistedState] = useState(false);
   const [activeSection, setActiveSection] = useState<DashboardSection>(initialSection);
   const [pages, setPages] = useState<SeoPage[]>(
     () => persistedState?.pages?.length ? persistedState.pages : initialPages,
@@ -225,6 +226,21 @@ export default function SeoAdminShell({
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   useEffect(() => {
+    const saved = getPersistedState();
+    if (saved) {
+      setPersistedState(saved);
+      setPages(saved.pages?.length ? saved.pages : initialPages);
+      setGlobalSettings(saved.globalSettings ?? initialGlobalSettings);
+      setSitemap(saved.sitemap ?? { ...initialSitemap, xml: createSitemapXml(saved.pages?.length ? saved.pages : initialPages) });
+      setRedirects(saved.redirects ?? initialRedirects);
+      setRoles(saved.roles ?? initialRoles);
+      setTheme(saved.theme ?? "light");
+    }
+    setHasLoadedPersistedState(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hasLoadedPersistedState) return;
     const state: PersistedState = {
       pages,
       globalSettings,
@@ -234,7 +250,7 @@ export default function SeoAdminShell({
       theme,
     };
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }, [globalSettings, pages, redirects, roles, sitemap, theme]);
+  }, [globalSettings, hasLoadedPersistedState, pages, redirects, roles, sitemap, theme]);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");

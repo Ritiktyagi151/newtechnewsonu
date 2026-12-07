@@ -14,7 +14,7 @@ type BlogContentData = {
 };
 
 export default function BlogContent({ data }: { data: BlogContentData | null }) {
-  if (!data) return <div className="animate-pulse h-screen bg-zinc-900 rounded-[3rem]" />;
+  if (!data) return <div className="animate-pulse min-h-[24rem] bg-zinc-900 rounded-[3rem]" />;
   const displayDate = data.customDate || data.createdAt;
 
   const getImageUrl = (path?: string) => path || "";

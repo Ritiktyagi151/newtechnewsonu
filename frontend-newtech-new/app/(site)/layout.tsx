@@ -19,7 +19,7 @@ export default function RootLayout({
       <Navbar />
       
       {/* Pages ka main content */}
-      <main>{children}</main>
+      <div>{children}</div>
 
       {/* WhatsApp/Call Floating Buttons - Inhe Footer ke upar rakha hai */}
       <ContactWidget />

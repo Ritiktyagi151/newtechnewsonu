@@ -47,7 +47,7 @@ export default function ProductListingClient({
 
   return (
     <main className="min-h-screen   pb-20  selection:bg-blue-500/30">
-      <div className="w-full relative overflow-hidden" style={{ height: bannerHeight }}>
+      <div className="w-full relative overflow-hidden h-[min(450px,70svh)] min-h-[320px] md:h-[var(--category-banner-height)]" style={{ "--category-banner-height": bannerHeight } as React.CSSProperties}>
         <picture>
           <source media="(max-width: 767px)" srcSet={mobileBanner} />
           <img
@@ -70,7 +70,7 @@ export default function ProductListingClient({
               <p className="text-blue-500 font-black tracking-[0.4em] uppercase text-[10px] mb-2 italic">
                 Premium Solutions
               </p>
-              <h1 className="text-5xl md:text-8xl font-black text-white uppercase italic tracking-tighter leading-[0.8]">
+              <h1 className="text-[clamp(2rem,8vw,5rem)] md:text-8xl font-black text-white uppercase italic tracking-tighter leading-[0.95] break-words">
                 {categoryName} <br />
 
               </h1>

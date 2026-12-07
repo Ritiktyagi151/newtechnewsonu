@@ -30,11 +30,7 @@ const Hero = () => {
   const [animKey, setAnimKey] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
 
-  const desktopVideos = [legacyCompany.desktopVideo];
-
-  const mobileVideos = [legacyCompany.mobileVideo];
-
-  const videos = isMobile ? mobileVideos : desktopVideos;
+  const videos = [isMobile ? legacyCompany.mobileVideo : legacyCompany.desktopVideo];
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
@@ -99,7 +95,7 @@ const Hero = () => {
 
       <section
         className="relative w-full flex items-center justify-center overflow-hidden bg-[#0B2545]"
-        style={{ height: isMobile ? "60vh" : "100vh" }}
+        style={{ height: isMobile ? "min(76svh, 680px)" : "100vh", minHeight: isMobile ? "520px" : "680px" }}
       >
         <h1 className="sr-only">NewTech Steels Industries Private Limited</h1>
         {/* Responsive landing page video */}
@@ -242,6 +238,8 @@ const Hero = () => {
             <button
               key={i}
               onClick={() => switchSlide(i)}
+              aria-label={`Show slide ${i + 1}`}
+              aria-current={i === videoIndex ? "true" : undefined}
               style={{
                 width: i === videoIndex
                   ? (isMobile ? "24px" : "32px")

@@ -90,7 +90,7 @@ const Navbar = () => {
                 alt="NewTech Steels Logo" 
                 width={180} 
                 height={50} 
-                className={`transition-all inset-12 duration-500 w-auto ${isScrolled ? "h-10 md:h-17" : "h-10 md:h-36"}`} 
+                className={`transition-all duration-500 w-auto object-contain ${isScrolled ? "h-10 md:h-12" : "h-10 md:h-16"}`}
               />
             </Link>
           </motion.div>
@@ -121,7 +121,7 @@ const Navbar = () => {
             </motion.button>
           </div>
 
-          <button className="lg:hidden text-white text-2xl relative z-[110]" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <button aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={isMenuOpen} className="lg:hidden text-white text-2xl relative z-[110]" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             {isMenuOpen ? <FaTimes className="text-blue-500" /> : <FaBars />}
           </button>
         </div>
@@ -152,14 +152,14 @@ const Navbar = () => {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: "100%", opacity: 0 }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed inset-0 bg-[#0B2545] z-[150] lg:hidden flex flex-col"
+            className="fixed inset-0 bg-[#0B2545] z-[150] lg:hidden flex flex-col overflow-hidden"
           >
             <div className="flex justify-between items-center px-6 py-5 border-b border-white/10 bg-[#12395F]">
               <Image src={legacyCompany.logo} alt="NewTech Steels Logo" width={140} height={40} className="w-auto h-8" />
               <button onClick={() => setIsMenuOpen(false)} className="text-blue-500 text-3xl transition-transform hover:rotate-90"><FaTimes /></button>
             </div>
             
-            <div className="flex-1 overflow-y-auto px-6 py-8 flex flex-col space-y-6">
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-6 sm:py-8 flex flex-col space-y-5 sm:space-y-6">
               {['HOME', 'ABOUT', 'BLOGS', 'CONTACT'].map((item, i) => (
                 <motion.div
                   key={i}
@@ -170,7 +170,7 @@ const Navbar = () => {
                   <Link 
                     href={item === 'HOME' ? '/' : `/${item.toLowerCase()}`} 
                     onClick={closeMenus} 
-                    className="text-5xl font-black text-white hover:text-blue-500 transition-colors italic uppercase tracking-tighter block"
+                    className="text-[clamp(2rem,9vw,3rem)] font-black text-white hover:text-blue-500 transition-colors italic uppercase tracking-tighter block"
                   >
                     {item}
                   </Link>
@@ -186,7 +186,7 @@ const Navbar = () => {
               >
                  <button 
                    onClick={() => setMobileProductOpen(!mobileProductOpen)}
-                   className="flex items-center justify-between w-full text-4xl font-black text-blue-500 italic uppercase tracking-tighter"
+                   className="flex items-center justify-between w-full text-3xl sm:text-4xl font-black text-blue-500 italic uppercase tracking-tighter"
                  >
                    PRODUCTS <FaChevronDown className={`transition-transform duration-300 ${mobileProductOpen ? 'rotate-180' : ''}`} />
                  </button>

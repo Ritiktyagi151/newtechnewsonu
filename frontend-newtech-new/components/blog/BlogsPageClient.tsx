@@ -37,7 +37,7 @@ export default function BlogsPageClient({ page }: { page?: number }) {
 
       <motion.section
   style={{ y: bannerY }}
-  className="relative w-full h-[450px] flex items-center justify-center overflow-hidden"
+  className="relative w-full h-[min(450px,70svh)] min-h-[320px] flex items-center justify-center overflow-hidden"
 >
   {/* Background Image */}
   <img
@@ -67,7 +67,7 @@ export default function BlogsPageClient({ page }: { page?: number }) {
 </motion.section>
 
       <section className="max-w-7xl mx-auto px-6 -mt-12 relative z-20">
-        <motion.div style={{ scale: contentScale }} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <motion.div style={{ scale: contentScale }} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-10">
           {blogs.map((blog, index: number) => (
             <motion.div key={blog._id} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.1 }}>
               <BlogCard blog={blog} />
