@@ -1,14 +1,17 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-// @ts-expect-error react-simple-maps@1.0.0 does not publish TypeScript declarations
-import { Line, ComposableMap, Geographies, Geography, Marker } from "react-simple-maps";
-
-// Official TopoJSON for the world map
-const geoUrl = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 
 // REAL Coordinates: [Longitude, Latitude]
 const INDIA_COORDS: [number, number] = [77.209, 28.613]; // New Delhi
+
+// Equirectangular projection sized to the export regions shown in the map.
+const project = ([longitude, latitude]: [number, number]): [number, number] => [
+  ((longitude + 180) / 360) * 1000,
+  ((90 - latitude) / 180) * 500,
+];
+
+const hub = project(INDIA_COORDS);
 
 const destinations = [
   { id: "africa",     label: "Africa",     coords: [20.0, 0.0] as [number, number],     desc: "Industrial rollers for paper & textile mills" },
@@ -38,72 +41,31 @@ const LocationSection = () => {
 
         {/* MAP CONTAINER */}
         <div className="relative w-full aspect-[2/1] bg-[#0B2545] rounded-3xl border border-white/10 overflow-hidden">
-          <ComposableMap
-            projection="geoMercator"
-            projectionConfig={{
-              scale: 140,
-              center: [40, 10] // Centers the map on the relevant export regions
-            }}
-            style={{ width: "100%", height: "100%" }}
-          >
-            {/* World Geography Layer */}
-            <Geographies geography={geoUrl}>
-              {({ geographies }: { geographies  : any[] }) =>
-                geographies.map((geo) => (
-                  <Geography
-                    key={geo.rsmKey}
-                    geography={geo}
-                    fill="#111"
-                    stroke="#222"
-                    strokeWidth={0.5}
-                    style={{
-                      default: { outline: "none" },
-                      hover: { fill: "#1a1a1a", outline: "none" },
-                      pressed: { outline: "none" },
-                    }}
-                  />
-                ))
-              }
-            </Geographies>
-
-            {/* Export Lines (Great Arcs) */}
-            {destinations.map((dest) => (
-              <Line
-                key={`line-${dest.id}`}
-                from={INDIA_COORDS}
-                to={dest.coords}
-                stroke="#2563eb"
-                strokeWidth={1.5}
-                strokeLinecap="round"
-                strokeDasharray="4 4"
-              />
-            ))}
-
-            {/* India Hub Marker */}
-            <Marker coordinates={INDIA_COORDS}>
-              <circle r={6} fill="#2563eb" />
-              <circle r={12} fill="#2563eb" fillOpacity={0.2}>
-                <animate attributeName="r" values="8;16;8" dur="3s" repeatCount="indefinite" />
-              </circle>
-              <text textAnchor="middle" y={-20} className="fill-white text-[10px] font-black uppercase tracking-tighter">
-                India (Hub)
-              </text>
-            </Marker>
-
-            {/* Destination Markers */}
-            {destinations.map((dest) => (
-              <Marker key={dest.id} coordinates={dest.coords}>
-                <circle r={4} fill="#2563eb" />
-                <text
-                  textAnchor="middle"
-                  y={15}
-                  style={{ fontSize: "10px", fill: "#2563eb", fontWeight: "bold", textTransform: "uppercase" }}
-                >
-                  {dest.label}
-                </text>
-              </Marker>
-            ))}
-          </ComposableMap>
+          <svg viewBox="0 0 1000 500" className="h-full w-full" role="img" aria-label="Export destinations from India">
+            <defs>
+              <pattern id="map-grid" width="100" height="100" patternUnits="userSpaceOnUse">
+                <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#ffffff" strokeOpacity=".06" strokeWidth="1" />
+              </pattern>
+            </defs>
+            <rect width="1000" height="500" fill="url(#map-grid)" />
+            <path d="M65 145 115 105 190 95 230 120 275 115 305 145 290 180 255 195 238 230 200 235 175 270 138 260 120 225 88 215 68 180Z M285 245 315 225 345 240 350 275 330 305 302 295Z M430 120 470 105 515 120 530 155 508 180 470 175 445 155Z M500 190 555 165 615 175 650 205 635 245 600 260 575 300 535 285 520 250 490 235Z M670 160 720 140 785 155 815 185 800 220 755 225 730 205 695 210Z M780 285 830 270 870 290 858 320 815 325Z" fill="#173653" stroke="#31516d" strokeWidth="2" strokeLinejoin="round" />
+            {destinations.map((dest) => {
+              const point = project(dest.coords);
+              return <line key={`line-${dest.id}`} x1={hub[0]} y1={hub[1]} x2={point[0]} y2={point[1]} stroke="#2563eb" strokeWidth="2" strokeDasharray="6 8" />;
+            })}
+            <circle cx={hub[0]} cy={hub[1]} r="16" fill="#2563eb" fillOpacity=".2">
+              <animate attributeName="r" values="10;20;10" dur="3s" repeatCount="indefinite" />
+            </circle>
+            <circle cx={hub[0]} cy={hub[1]} r="6" fill="#2563eb" />
+            <text x={hub[0]} y={hub[1] - 20} textAnchor="middle" className="fill-white text-[13px] font-black uppercase">India (Hub)</text>
+            {destinations.map((dest) => {
+              const point = project(dest.coords);
+              return <g key={dest.id}>
+                <circle cx={point[0]} cy={point[1]} r="5" fill="#2563eb" />
+                <text x={point[0]} y={point[1] + 20} textAnchor="middle" className="fill-blue-500 text-[12px] font-bold uppercase">{dest.label}</text>
+              </g>;
+            })}
+          </svg>
         </div>
 
         {/* Info Grid */}
