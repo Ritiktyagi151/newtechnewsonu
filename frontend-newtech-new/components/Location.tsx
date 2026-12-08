@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
+// @ts-expect-error react-simple-maps@1.0.0 does not publish TypeScript declarations
 import { Line, ComposableMap, Geographies, Geography, Marker } from "react-simple-maps";
 
 // Official TopoJSON for the world map
