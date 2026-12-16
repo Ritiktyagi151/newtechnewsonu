@@ -78,7 +78,7 @@ export default function ProductDetailClient({ product }: { product: ProductDetai
         .pd-marquee {
           display: inline-flex;
           gap: 4rem;
-          animation: marquee 20s linear infinite;
+          animation: marquee 35s linear infinite;
         }
         .pd-marquee span {
           font-family: 'DM Mono', monospace;
