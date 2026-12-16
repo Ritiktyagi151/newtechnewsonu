@@ -95,9 +95,9 @@ export default function AdvantagesSection() {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="relative z-10 w-full lg:w-1/2 p-8 md:p-12 lg:p-24 text-white"
         >
-          <span className="text-8xl font-serif opacity-30 leading-none">â€œ</span>
+          <span className="text-8xl font-serif opacity-30 leading-none">“</span>
           <p className="text-[15px] uppercase font-bold tracking-[4px] mb-4 -mt-6">Testimonials</p>
-          <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tighter mb-8 leading-tight">
+          <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter mb-8 leading-tight">
             What Our <br /> Clients Say
           </h2>
           
@@ -114,7 +114,7 @@ export default function AdvantagesSection() {
                   "{testimonials[current].text}"
                 </p>
                 <p className="font-bold text-sm uppercase tracking-widest text-white/80">
-                  â€” {testimonials[current].author}
+                  — {testimonials[current].author}
                 </p>
               </motion.div>
             </AnimatePresence>
@@ -141,7 +141,7 @@ export default function AdvantagesSection() {
         className="relative z-30 bg-[#0B2545] text-white w-full lg:w-[52%] py-6 px-8 md:px-6 lg:pl-16 mt-[-50px] lg:mt-[-350px]"
       >
         <p className="text-gray-500 font-bold text-[10px] tracking-[4px] uppercase mb-4">Advantages</p>
-        <h2 className="text-3xl lg:text-5xl font-black uppercase tracking-tighter mb-8 leading-tight">
+        <h2 className="text-2xl lg:text-4xl font-black uppercase tracking-tighter mb-8 leading-tight">
           Working on <br /> Exclusive Projects
         </h2>
         

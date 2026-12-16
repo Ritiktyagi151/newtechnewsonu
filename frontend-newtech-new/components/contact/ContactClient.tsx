@@ -37,7 +37,7 @@ const staggerContainer: Variants = {
 };
 
 const plants = [
-  { id: "01", name: "NewTech Steels Factory", address: "G 482â€“483, Phase II, MG Road, Masuri, Ghaziabad 201015", phone: "+91 92050 66671", img: legacyCompany.factoryImage },
+  { id: "01", name: "NewTech Steels Factory", address: "G 482–483, Phase II, MG Road, Masuri, Ghaziabad 201015", phone: "+91 92050 66671", img: legacyCompany.factoryImage },
   { id: "02", name: "NewTech Steels Office", address: "8th Floor, Tower A, IThum Tower, 816, Sector 62, Noida, U.P. 201309", phone: "+91 92050 66656", img: "/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-24-at-12.28.00_efa759b3-1004x1024.jpg" },
 ];
 
@@ -182,7 +182,7 @@ export default function ContactClient() {
                     <option value="grain-silo" className="bg-[#12395F]">Grain Storage Silo</option>
                     <option value="other" className="bg-[#12395F]">Other Storage Solution</option>
                 </select>
-                <div className="absolute right-2 top-4 pointer-events-none text-blue-500">â–¼</div>
+                <div className="absolute right-2 top-4 pointer-events-none text-blue-500">▼</div>
                 </div>
                 <div className="relative group">
                 <input type="text" value={form.quantity} onChange={(event) => setForm((current) => ({ ...current, quantity: event.target.value }))} className="w-full bg-transparent border-b border-white/20 p-3 outline-none focus:border-blue-500 transition-all peer" placeholder=" " />

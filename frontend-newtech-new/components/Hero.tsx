@@ -2,7 +2,7 @@
 import legacyCompany from "@/data/legacyCompany.json";
 import React, { useState, useEffect } from "react";
 
-// â”€â”€ MOBILE SLIDE TEXT CONFIG (NewTech Steels) â”€â”€
+// ── MOBILE SLIDE TEXT CONFIG (NewTech Steels) ──
 const mobileSlideTexts = [
   {
     tag: "NewTech Steels",
@@ -74,9 +74,8 @@ const Hero = () => {
         .newtech-hero-image { animation: newtech-hero-drift 18s ease-in-out infinite alternate; }
       `}</style>
 
-      <div className="bg-[#0B2545] pt-20 md:pt-[100px] lg:pt-[145px]">
       <section
-        className="relative w-full flex items-center justify-center overflow-hidden bg-[#0B2545] aspect-[9/16] md:aspect-[1920/674]"
+        className="relative w-full flex items-center justify-center overflow-hidden bg-[#0B2545] h-[100svh] md:h-[90svh]"
       >
         <h1 className="sr-only">NewTech Steels Industries Private Limited</h1>
         {/* Responsive landing page video */}
@@ -90,8 +89,9 @@ const Hero = () => {
           <source media="(max-width: 767px)" src={legacyCompany.mobileVideo} type="video/mp4" />
           <source src={legacyCompany.desktopVideo} type="video/mp4" />
         </video>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-32 bg-gradient-to-b from-black/60 to-transparent lg:h-56" />
 
-        {/* â”€â”€ MOBILE GRADIENT OVERLAY â”€â”€ */}
+        {/* ── MOBILE GRADIENT OVERLAY ── */}
         {isMobile && (
           <div
             className="absolute inset-0"
@@ -103,7 +103,7 @@ const Hero = () => {
           />
         )}
 
-        {/* â”€â”€ MOBILE TEXT SLIDER â”€â”€ */}
+        {/* ── MOBILE TEXT SLIDER ── */}
         {isMobile && (
           <div
             className="absolute left-0 right-0 px-5"
@@ -155,7 +155,7 @@ const Hero = () => {
               className="hero-head"
               style={{
                 fontFamily: "'Oswald', sans-serif",
-                fontSize: "clamp(24px, 6.5vw, 34px)",
+                fontSize: "clamp(20px, 5.5vw, 28px)",
                 fontWeight: 700,
                 color: "#ffffff",
                 lineHeight: 1.1,
@@ -197,13 +197,12 @@ const Hero = () => {
                 margin: 0,
               }}
             >
-              â€” {slide.accent}
+              — {slide.accent}
             </p>
           </div>
         )}
 
       </section>
-      </div>
     </>
   );
 };

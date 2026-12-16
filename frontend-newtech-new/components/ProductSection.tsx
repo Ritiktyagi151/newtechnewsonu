@@ -172,7 +172,7 @@ const ProductSection = () => {
       <section className="bg-[#fcfaf7] py-10 sm:py-12 md:py-8 font-['DM_Sans']">
         <div className="mx-auto md:max-w-7xl px-4 sm:px-6 lg:px-8">
 
-          {/* â”€â”€ HEADER â”€â”€ */}
+          {/* ── HEADER ── */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-5 mb-10 sm:mb-12 md:mb-8">
             <div className="lg:w-1/2">
               <p
@@ -185,11 +185,11 @@ const ProductSection = () => {
 
               <h2
                 ref={headingRef}
-                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold uppercase leading-tight tracking-tighter text-black"
+                className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold uppercase leading-tight tracking-tighter text-black"
                 style={headingInView ? { animation: "slide-right 0.8s ease-out both" } : { opacity: 0 }}
               >
                 OUR PRODUCTS <br />
-                <span className="text-blue-500 font-extrabold text-2xl sm:text-3xl md:text-4xl lg:text-5xl">
+                <span className="text-blue-500 font-extrabold text-xl sm:text-2xl md:text-3xl lg:text-4xl">
                   & SOLUTIONS
                 </span>
               </h2>
@@ -212,7 +212,7 @@ const ProductSection = () => {
             </div>
           </div>
 
-          {/* â”€â”€ PRODUCT GRID â”€â”€ */}
+          {/* ── PRODUCT GRID ── */}
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5 md:gap-6">
             {productData.map((p, i) => (
               <Link
@@ -272,7 +272,7 @@ const ProductSection = () => {
                       {p.cat.replace("-", " ")}
                     </span>
                     <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gray-50 group-hover:bg-blue-500 group-hover:text-white flex items-center justify-center transition-all">
-                      <span className="text-xs">â†’</span>
+                      <span className="text-xs">→</span>
                     </div>
                   </div>
                 </div>
@@ -283,7 +283,7 @@ const ProductSection = () => {
         </div>
       </section>
 
-      {/* â”€â”€ MODAL â”€â”€ */}
+      {/* ── MODAL ── */}
       {selected && (
         <div className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center p-0 sm:p-4">
           <div
@@ -305,7 +305,7 @@ const ProductSection = () => {
               onClick={closeModal}
               className="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 w-8 h-8 flex items-center justify-center bg-gray-100 hover:bg-gray-200 rounded-full text-sm hover:rotate-90 transition-all"
             >
-              âœ•
+              ✕
             </button>
             <div className="sm:hidden absolute top-2 left-1/2 -translate-x-1/2 w-10 h-1 bg-gray-300 rounded-full z-30" />
 
@@ -345,7 +345,7 @@ const ProductSection = () => {
               </div>
               <Link href={selected.url}>
                 <button className="w-full bg-[#12395F] text-white py-3 sm:py-4 text-[9px] sm:text-[10px] font-mono tracking-[3px] sm:tracking-[4px] uppercase hover:text-blue-500 transition-colors">
-                  Enquire Now â†’
+                  Enquire Now →
                 </button>
               </Link>
             </div>
