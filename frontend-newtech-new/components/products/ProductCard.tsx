@@ -16,7 +16,7 @@ type ProductCardData = {
 };
 
 export default function ProductCard({ product }: { product: ProductCardData }) {
-  const fallbackImage = "/banners/productpage-banner.webp";
+  const fallbackImage = "/wp-content/uploads/2025/06/TANK-BANNER.jpg";
   const displayImage = product.image || fallbackImage;
   const shortText = product.shortDescription || product.shortDesc || "Reliable industrial storage solution.";
 

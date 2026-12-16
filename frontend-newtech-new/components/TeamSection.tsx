@@ -24,7 +24,7 @@ const factoryData = [
     tag: "Office",
     region: "UP",
     address: "8th Floor, Tower A, IThum Tower, 816, Sector 62, Noida, U.P. 201309.",
-    image: "https://cpimg.tistatic.com/09372477/b/4/Zinc-Aluminium-Water-Tank.jpg",
+    image: "/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-24-at-12.28.00_efa759b3-1004x1024.jpg",
     featured: false,
   },
 ];
@@ -194,60 +194,17 @@ const TeamSection = () => {
     <div className="flex items-center gap-2 sm:gap-3">
       <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-blue-500 animate-pulse" />
       <span className="text-[8px] sm:text-[10px] font-black uppercase tracking-[3px] sm:tracking-[4px] text-gray-400">
-        Live Operations
+        NewTech Steels in action
       </span>
     </div>
-    <span className="hidden xs:block text-[8px] sm:text-[10px] font-mono text-gray-300 uppercase tracking-widest">
-      Global Manufacturing â€” 2026
-    </span>
   </div>
-
-  {/* Video wrapper */}
-  <div className="relative overflow-hidden rounded-lg sm:rounded-xl border border-gray-200 shadow-md sm:shadow-xl">
-
-    {/* Corner accents â€” hidden on very small screens */}
-    <span className="hidden sm:block absolute top-0 left-0 w-6 h-6 sm:w-8 sm:h-8 border-t-2 border-l-2 border-blue-500 z-10 rounded-tl-xl" />
-    <span className="hidden sm:block absolute top-0 right-0 w-6 h-6 sm:w-8 sm:h-8 border-t-2 border-r-2 border-blue-500 z-10 rounded-tr-xl" />
-    <span className="hidden sm:block absolute bottom-0 left-0 w-6 h-6 sm:w-8 sm:h-8 border-b-2 border-l-2 border-blue-500 z-10 rounded-bl-xl" />
-    <span className="hidden sm:block absolute bottom-0 right-0 w-6 h-6 sm:w-8 sm:h-8 border-b-2 border-r-2 border-blue-500 z-10 rounded-br-xl" />
-
-    {/* Bottom overlay */}
-    <div className="absolute bottom-0 left-0 right-0 z-10 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-3 sm:px-5 md:px-6 py-4 sm:py-5 md:py-6 pointer-events-none">
-      <div className="flex flex-row items-end justify-between gap-2 sm:gap-4">
-
-        {/* Left â€” title */}
-        <div className="min-w-0">
-          <p className="text-blue-500 text-[7px] sm:text-[9px] uppercase tracking-[3px] sm:tracking-[4px] font-black mb-0.5 sm:mb-1">
-            Manufacturing Excellence
-          </p>
-          <h3 className="text-white text-base sm:text-2xl md:text-3xl font-black uppercase leading-tight truncate">
-            Storage Solutions. One Team.
-          </h3>
-        </div>
-
-        {/* Right â€” stats */}
-        <div className="flex gap-3 sm:gap-5 md:gap-6 flex-shrink-0">
-          {[
-            { num: "6+", lbl: "Years Experience" },
-            { num: "02",   lbl: "Locations" },
-            { num: "On", lbl: "Time Delivery" },
-          ].map(({ num, lbl }) => (
-            <div key={lbl} className="text-center">
-              <div className="text-white text-sm sm:text-xl font-black leading-none">{num}</div>
-              <div className="text-blue-400 text-[6px] sm:text-[8px] uppercase tracking-widest mt-0.5 font-bold">{lbl}</div>
-            </div>
-          ))}
-        </div>
-
-      </div>
-    </div>
-
-    <motion.img
-      className="w-full block max-h-[220px] xs:max-h-[280px] sm:max-h-[400px] md:max-h-[500px] lg:max-h-none object-cover"
-      src={legacyCompany.factoryImage}
-      alt="NewTech Steels installed zinc aluminium tank"
-      animate={{ scale: [1, 1.035] }}
-      transition={{ duration: 14, repeat: Infinity, repeatType: "reverse", ease: "linear" }}
+  <div className="overflow-hidden rounded-xl bg-black shadow-xl">
+    <video
+      controls playsInline preload="metadata"
+      poster={legacyCompany.factoryImage}
+      aria-label="NewTech Steels project video"
+      className="block w-full aspect-video object-contain"
+      src={legacyCompany.additionalVideo}
     />
   </div>
 

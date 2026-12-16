@@ -16,7 +16,7 @@ const factoryData = [
     name: "NewTech Steels Office",
     location: "8th Floor, Tower A, IThum Tower, Sector 62, Noida, U.P. 201309",
     description: "Sales and project coordination for storage solutions.",
-    image: "https://cpimg.tistatic.com/09372477/b/4/Zinc-Aluminium-Water-Tank.jpg",
+    image: "/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-24-at-12.28.00_efa759b3-1004x1024.jpg",
   },
 ];
 

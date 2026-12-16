@@ -4,11 +4,11 @@ import React, { useState, useEffect, useCallback } from "react";
 import { motion, Variants } from "framer-motion";
 
 const carouselSlides = [
-  { src: "https://cpimg.tistatic.com/09372477/b/4/Zinc-Aluminium-Water-Tank.jpg", label: "Zinc Aluminium Water Tank" },
-  { src: "https://cpimg.tistatic.com/09372480/b/4/Steel-Overhead-Water-Tank.jpg", label: "Overhead Water Tank" },
-  { src: "https://cpimg.tistatic.com/09405478/b/4/Fire-Water-Tanks.jpg", label: "Fire Water Tank" },
-  { src: "https://cpimg.tistatic.com/09405488/b/4/Zinc-Aluminum-Liquid-Storage-Tank.jpg", label: "Liquid Storage Tank" },
-  { src: "https://cpimg.tistatic.com/09372479/b/4/500000L-Zinc-Aluminium-Water-Tank.jpg", label: "Industrial Water Tank" },
+  { src: "/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-24-at-12.28.00_efa759b3-1004x1024.jpg", label: "Zinc Aluminium Water Tank" },
+  { src: "/wp-content/uploads/2025/05/4-3.jpg", label: "Overhead Water Tank" },
+  { src: "/wp-content/uploads/2025/05/Industrial-Fire-Water-Tank-post-1004x1024.webp", label: "Fire Water Tank" },
+  { src: "/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-09-at-12.21.47-PM.jpeg", label: "Liquid Storage Tank" },
+  { src: "/wp-content/uploads/2023/05/hopper_bottom_silos.jpg", label: "Grain Storage Silo" },
 
   
 ];

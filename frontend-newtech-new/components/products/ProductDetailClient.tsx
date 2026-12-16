@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import ProductEnquiryModal from "../ProductEnquiryModal";
 
 
-const productImageFallback = "/banners/productpage-banner.webp";
+const productImageFallback = "/wp-content/uploads/2025/06/TANK-BANNER.jpg";
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 40 },

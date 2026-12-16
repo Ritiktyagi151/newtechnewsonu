@@ -36,12 +36,12 @@ export default function ProductListingClient({
   const desktopBanner =
     resolveAssetUrl(category?.banner?.desktop) ||
     resolveAssetUrl(category?.image) ||
-    "/banners/productpage-banner.webp";
+    "/wp-content/uploads/2025/06/TANK-BANNER.jpg";
   const mobileBanner =
     resolveAssetUrl(category?.banner?.mobile) ||
     resolveAssetUrl(category?.banner?.desktop) ||
     resolveAssetUrl(category?.image) ||
-    "/banners/productpage-banner.webp";
+    "/wp-content/uploads/2025/06/TANK-BANNER.jpg";
   const bannerHeight = category?.banner?.height?.trim() || "450px";
 
 

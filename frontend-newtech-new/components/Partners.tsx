@@ -63,7 +63,7 @@ export default function Partners() {
     <section
       className="py-10 overflow-hidden relative"
       style={{
-        backgroundImage: "url('/about-img/factory-img.jpg')",
+        backgroundImage: "url('/wp-content/uploads/2024/02/DPS-Tank.jpg')",
         backgroundAttachment: "fixed",
         backgroundSize: "cover",
         backgroundPosition: "center",

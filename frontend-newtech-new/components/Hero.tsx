@@ -25,12 +25,7 @@ const mobileSlideTexts = [
 ];
 
 const Hero = () => {
-  const [videoIndex, setVideoIndex] = useState(0);
-  const [textVisible, setTextVisible] = useState(true);
-  const [animKey, setAnimKey] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
-
-  const videos = [isMobile ? legacyCompany.mobileVideo : legacyCompany.desktopVideo];
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
@@ -39,21 +34,7 @@ const Hero = () => {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
-  useEffect(() => {
-    setVideoIndex(0);
-    setAnimKey((k) => k + 1);
-  }, [isMobile]);
-
-  const switchSlide = (newIndex: number) => {
-    setTextVisible(false);
-    setTimeout(() => {
-      setVideoIndex(newIndex);
-      setAnimKey((k) => k + 1);
-      setTextVisible(true);
-    }, 350);
-  };
-
-  const slide = mobileSlideTexts[videoIndex % mobileSlideTexts.length];
+  const slide = mobileSlideTexts[0];
 
   return (
     <>
@@ -93,27 +74,22 @@ const Hero = () => {
         .newtech-hero-image { animation: newtech-hero-drift 18s ease-in-out infinite alternate; }
       `}</style>
 
+      <div className="bg-[#0B2545] pt-20 md:pt-[100px] lg:pt-[145px]">
       <section
-        className="relative w-full flex items-center justify-center overflow-hidden bg-[#0B2545]"
-        style={{ height: isMobile ? "min(76svh, 680px)" : "100vh", minHeight: isMobile ? "520px" : "680px" }}
+        className="relative w-full flex items-center justify-center overflow-hidden bg-[#0B2545] aspect-[9/16] md:aspect-[1920/674]"
       >
         <h1 className="sr-only">NewTech Steels Industries Private Limited</h1>
         {/* Responsive landing page video */}
-        {videos.map((src, i) => (
-          <video
-            key={`${isMobile ? "mob" : "desk"}-${src}`}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label="NewTech Steels industrial storage solutions"
-            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000"
-            style={{ opacity: i === videoIndex ? 1 : 0, zIndex: i === videoIndex ? 1 : 0 }}>
-            <source src={src} type="video/mp4" />
-            <source src={legacyCompany.additionalVideo} type="video/mp4" />
-          </video>
-        ))}
+        <video
+          key={isMobile ? "portrait" : "wide"}
+          autoPlay muted loop playsInline
+          poster={legacyCompany.factoryImage}
+          aria-label="NewTech Steels industrial storage solutions"
+          className="absolute inset-0 z-[1] w-full h-full object-cover"
+        >
+          <source media="(max-width: 767px)" src={legacyCompany.mobileVideo} type="video/mp4" />
+          <source src={legacyCompany.desktopVideo} type="video/mp4" />
+        </video>
 
         {/* â”€â”€ MOBILE GRADIENT OVERLAY â”€â”€ */}
         {isMobile && (
@@ -130,13 +106,10 @@ const Hero = () => {
         {/* â”€â”€ MOBILE TEXT SLIDER â”€â”€ */}
         {isMobile && (
           <div
-            key={animKey}
             className="absolute left-0 right-0 px-5"
             style={{
               bottom: "68px",
               zIndex: 10,
-              opacity: textVisible ? 1 : 0,
-              transform: textVisible ? "translateY(0)" : "translateY(-12px)",
               transition: "opacity 0.32s ease, transform 0.32s ease",
             }}
           >
@@ -229,44 +202,8 @@ const Hero = () => {
           </div>
         )}
 
-        {/* â”€â”€ INDICATORS â”€â”€ */}
-        <div
-          className="absolute left-1/2 -translate-x-1/2 flex gap-2 z-20"
-          style={{ bottom: isMobile ? "44px" : "96px" }}
-        >
-          {videos.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => switchSlide(i)}
-              aria-label={`Show slide ${i + 1}`}
-              aria-current={i === videoIndex ? "true" : undefined}
-              style={{
-                width: i === videoIndex
-                  ? (isMobile ? "24px" : "32px")
-                  : (isMobile ? "6px" : "8px"),
-                height: isMobile ? "6px" : "8px",
-                borderRadius: "4px",
-                backgroundColor:
-                  i === videoIndex ? "#2563eb" : "rgba(255,255,255,0.3)",
-                border: "none",
-                cursor: "pointer",
-                padding: 0,
-                transition: "all 0.3s",
-              }}
-            />
-          ))}
-        </div>
-
-        {/* â”€â”€ SCROLL DECORATION (desktop only) â”€â”€ */}
-        {!isMobile && (
-          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20">
-            <div className="w-[1px] h-12 bg-gradient-to-b from-blue-500 to-transparent animate-pulse" />
-            <span className="text-white/40 text-[9px] font-bold tracking-widest uppercase">
-              Scroll
-            </span>
-          </div>
-        )}
       </section>
+      </div>
     </>
   );
 };

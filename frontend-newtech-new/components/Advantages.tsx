@@ -46,7 +46,7 @@ export default function AdvantagesSection() {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="relative h-[450px] md:inset-y-64 rounded-2xl group overflow-hidden"
         >
-          <Image src="https://cpimg.tistatic.com/09372477/b/4/Zinc-Aluminium-Water-Tank.jpg" alt="NewTech Steels zinc aluminium tank" fill className="object-cover transition-transform duration-500 group-hover:scale-110" />
+          <Image src="/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-24-at-12.28.00_efa759b3-1004x1024.jpg" alt="NewTech Steels zinc aluminium tank" fill className="object-cover transition-transform duration-500 group-hover:scale-110" />
           
         </motion.div>
 
@@ -58,7 +58,7 @@ export default function AdvantagesSection() {
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
           className="relative h-[450px] md:inset-y-44 rounded-2xl group overflow-hidden"
         >
-          <Image src="https://cpimg.tistatic.com/09372480/b/4/Steel-Overhead-Water-Tank.jpg" alt="NewTech Steels overhead water tank" fill className="object-cover transition-transform duration-500 group-hover:scale-110" />
+          <Image src="/wp-content/uploads/2025/05/4-3.jpg" alt="NewTech Steels overhead water tank" fill className="object-cover transition-transform duration-500 group-hover:scale-110" />
           
         </motion.div>
 
@@ -70,7 +70,7 @@ export default function AdvantagesSection() {
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
           className="relative h-[450px] group rounded-2xl md:inset-y-28 overflow-hidden"
         >
-          <Image src="https://cpimg.tistatic.com/09405478/b/4/Fire-Water-Tanks.jpg" alt="NewTech Steels fire water tank" fill className="object-cover transition-transform duration-500 group-hover:scale-110" />
+          <Image src="/wp-content/uploads/2025/05/Industrial-Fire-Water-Tank-post-1004x1024.webp" alt="NewTech Steels fire water tank" fill className="object-cover transition-transform duration-500 group-hover:scale-110" />
        
         </motion.div>
       </div>
@@ -84,7 +84,7 @@ export default function AdvantagesSection() {
           transition={{ duration: 1.5 }}
           className="absolute inset-0 z-0"
         >
-          <Image src="https://cpimg.tistatic.com/09405469/b/4/400000L-Zinc-Aluminium-Water-Tank.jpg" alt="NewTech Steels installed tank" fill className="object-cover" />
+          <Image src="/wp-content/uploads/2024/02/DPS-Tank.jpg" alt="NewTech Steels installed tank" fill className="object-cover" />
           <div className="absolute inset-0 bg-blue-500/50 mix-blend-multiply"></div>
         </motion.div>
 
