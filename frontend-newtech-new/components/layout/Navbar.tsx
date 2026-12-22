@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import InquiryModal from "../modals/InquiryModal";
+import ProductSearch from "./ProductSearch";
 import { productCategories } from "@/data/siteContent";
 import { 
   FaPhoneAlt, FaEnvelope, FaFacebookF, FaBars, FaTimes,
@@ -120,7 +121,7 @@ const Navbar = () => {
           <motion.div 
             animate={{ y: [0, -5, 0] }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            className="relative z-[110] lg:max-w-[20vw] xl:max-w-[23vw]"
+            className="relative z-[110] max-w-[70%] xl:max-w-[16vw]"
           >
             <Link href="/" onClick={closeMenus}>
               <Image 
@@ -133,7 +134,7 @@ const Navbar = () => {
             </Link>
           </motion.div>
 
-          <div className="hidden lg:flex gap-4 xl:gap-6 2xl:gap-8 items-center font-black text-[12px] xl:text-[14px] tracking-wide text-white uppercase whitespace-nowrap">
+          <div className="hidden xl:flex gap-4 2xl:gap-5 items-center font-black text-[13px] 2xl:text-[14px] tracking-wide text-white uppercase whitespace-nowrap">
             <Link href="/" className="hover:text-blue-500 transition-colors">HOME</Link>
             <Link href="/about" className="hover:text-blue-500 transition-colors">ABOUT</Link>
             <div onMouseEnter={() => setShowProducts(true)} className="flex items-center gap-1 cursor-pointer hover:text-blue-500 transition-colors py-2 uppercase">
@@ -144,6 +145,9 @@ const Navbar = () => {
                 {label}
               </Link>
             ))}
+            <div onMouseEnter={() => setShowProducts(false)} onFocus={() => setShowProducts(false)}>
+              <ProductSearch onSelect={closeMenus} />
+            </div>
             <motion.button 
               animate={{ rotate: [0, -12, 12, -12, 12, 0] }}
               transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
@@ -161,7 +165,10 @@ const Navbar = () => {
             </motion.button>
           </div>
 
-          <button aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={isMenuOpen} className="lg:hidden text-white text-2xl relative z-[110] lg:max-w-[20vw] xl:max-w-[23vw]" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <div className="ml-auto mr-6 hidden w-52 md:block xl:hidden">
+            <ProductSearch onSelect={closeMenus} />
+          </div>
+          <button aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={isMenuOpen} className="xl:hidden text-white text-2xl relative z-[110]" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             {isMenuOpen ? <FaTimes className="text-blue-500" /> : <FaBars />}
           </button>
         </div>
@@ -195,7 +202,7 @@ const Navbar = () => {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: "100%", opacity: 0 }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed inset-0 bg-[#0B2545] z-[150] lg:hidden flex flex-col overflow-hidden"
+            className="fixed inset-0 bg-[#0B2545] z-[150] xl:hidden flex flex-col overflow-hidden"
           >
             <div className="flex justify-between items-center px-6 py-5 border-b border-white/10 bg-[#12395F]">
               <Image src={legacyCompany.logo} alt="NewTech Steels Logo" width={140} height={40} className="w-auto h-8" />
@@ -203,6 +210,7 @@ const Navbar = () => {
             </div>
             
             <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-6 sm:py-8 flex flex-col space-y-5 sm:space-y-6">
+              <ProductSearch onSelect={closeMenus} />
               {mobileLinks.map(({ label, href }, i) => (
                 <motion.div
                   key={href}

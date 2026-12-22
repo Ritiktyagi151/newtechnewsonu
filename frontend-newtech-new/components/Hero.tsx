@@ -155,7 +155,6 @@ const Hero = () => {
               className="hero-head"
               style={{
                 fontFamily: "'Oswald', sans-serif",
-                fontSize: "clamp(20px, 5.5vw, 28px)",
                 fontWeight: 700,
                 color: "#ffffff",
                 lineHeight: 1.1,

@@ -1,20 +1,14 @@
 "use client";
-import legacyCompany from "@/data/legacyCompany.json";
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { FaCheckCircle } from "react-icons/fa";
 
 const whyPoints = [
-  legacyCompany.technology[1],
-  "Zinc aluminium tanks for dependable water storage.",
-  "Solutions for potable, fire, raw and treated water applications.",
-  "Storage systems for industrial liquid applications.",
-  "ETP and STP tank solutions for water management projects.",
-  "Experienced engineering and installation teams.",
-  "Quality checks throughout fabrication and installation.",
-  "Responsive support through project execution.",
-  "Coordinated delivery to support customer timelines."
+  "Custom tank designs for drinking water, fire protection and industrial liquids.",
+  "Storage for raw and treated water, including tanks for effluent and sewage treatment plants.",
+  "Quality checks during fabrication and installation.",
+  "A 10-year corrosion warranty on the ZINCALUME® sheets."
 ];
 
 const WhyIRI = () => {
@@ -53,18 +47,28 @@ const WhyIRI = () => {
               <div className="flex items-center gap-2 mb-4">
                  <div className="w-8 h-[2px] bg-blue-500" />
                  <span className="text-blue-500 font-bold text-xs tracking-widest uppercase">
-                   Consistency Meets Deadline
+                   Tank Materials
                  </span>
               </div>
               <h2 className="text-4xl font-black text-black uppercase mb-4 tracking-tighter">
                 Our Technology
               </h2>
-              <p className="text-gray-800 font-bold text-lg mb-8">
-                {legacyCompany.technology[0]}
-              </p>
+              <div className="mb-6 space-y-4 text-base font-normal leading-relaxed text-gray-700">
+                <p>
+                  We use Tata BlueScope ZINCALUME® steel for the walls and roofs of
+                  our bolted tanks. Its aluminium, zinc and silicon coating helps
+                  protect the panels against corrosion in coastal areas and regions
+                  with heavy rain or snow.
+                </p>
+                <p>
+                  We select AZ 150 or AZ 200 coatings and steel grades with minimum
+                  yield strengths from 300 to 550 MPa to suit each project.
+                  The steel meets AS 1397, ASTM A792M, IS 15961 and ISO 9364 standards.
+                </p>
+              </div>
             </motion.div>
 
-            <div className="space-y-4">
+            <div className="space-y-3">
               {whyPoints.map((point, index) => (
                 <motion.div 
                   key={index}
@@ -74,8 +78,8 @@ const WhyIRI = () => {
                   transition={{ delay: index * 0.1 }}
                   className="flex items-start gap-3 group"
                 >
-                  <FaCheckCircle className="text-blue-500 mt-1 shrink-0 group-hover:scale-125 transition-transform" />
-                  <p className="text-gray-600 font-medium text-sm leading-relaxed">{point}</p>
+                  <FaCheckCircle className="text-blue-500 mt-1.5 shrink-0 group-hover:scale-125 transition-transform" />
+                  <p className="text-gray-700 font-normal text-base leading-relaxed">{point}</p>
                 </motion.div>
               ))}
             </div>

@@ -52,7 +52,7 @@ const AboutDetails = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: false }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            className="lg:w-1/2"
+            className="w-full lg:w-1/2"
           >
             {/* Section Tag */}
             <div className="flex items-center gap-4 mb-6">
@@ -67,33 +67,48 @@ const AboutDetails = () => {
             </div>
 
             {/* Main Heading */}
-            <h2 className="text-3xl md:text-4xl font-black text-black uppercase tracking-tighter leading-tight mb-8">
-              GREETINGS FROM NEWTECH STEELS <br /> <span className="text-blue-500">ENGINEERED STORAGE </span> SOLUTIONS
+            <h2 className="[container-type:inline-size] font-bold text-[#0B2545] tracking-tight leading-tight mb-6">
+              <span className="block text-[min(6.5cqi,2.25rem)]">
+                Greetings from NewTech Steels
+                <span className="block text-blue-600">Engineered Storage Solutions</span>
+              </span>
             </h2>
 
             {/* Description Text */}
-            <div className="space-y-6 text-gray-500 text-base leading-relaxed font-medium">
-              <p className="border-l-4 border-blue-500 pl-6 italic">
-                {legacyCompany.intro[0]}
-              </p>
-              
+            <div className="space-y-5 text-base leading-7 text-slate-700">
               <p>
-                {legacyCompany.intro[1]}
+                NewTech Steels designs, manufactures and installs steel storage
+                tanks in Delhi NCR. Our team brings over six years of experience
+                to every project, from the first design drawings to installation
+                on site.
               </p>
-              
-              <p className="font-bold text-black uppercase tracking-wider text-sm" dangerouslySetInnerHTML={{ __html: legacyCompany.linkedIntro }} />
+              <p>
+                We build bolted panel tanks, zinc aluminium tanks and grain silos.
+                We also supply PVC liners and customise tank designs to suit the
+                available space and the material being stored.
+              </p>
+              <div className="border-t border-slate-200 pt-5">
+                <h3 className="mb-3 text-lg font-bold text-[#0B2545]">Water storage applications</h3>
+                <ul className="list-disc space-y-2 pl-5 marker:text-blue-600">
+                  <li>Fire protection systems</li>
+                  <li>
+                    <Link href="/product/industrial-ro-or-dm-water-storage-tanks/" className="text-blue-700 underline underline-offset-4">
+                      Industrial RO and DM water storage
+                    </Link>
+                  </li>
+                  <li>Effluent and sewage treatment plants</li>
+                </ul>
+              </div>
+              <p className="text-sm leading-6 text-slate-600">
+                <strong className="text-[#0B2545]">Steel standards</strong> · AS 1397:2002,
+                ASTM A792M, IS 15961:2012 and ISO 9364
+              </p>
             </div>
 
             {/* Action Button */}
-            <Link href="/contact">
-  <motion.button
-    whileHover={{ scale: 1.05 }}
-    whileTap={{ scale: 0.95 }}
-    className="mt-10 bg-[#0B2545] text-white px-10 py-4 text-[10px] font-black uppercase tracking-[2px] hover:bg-blue-500 transition-all duration-300 shadow-xl"
-  >
-    Contact Our Experts
-  </motion.button>
-</Link>
+            <Link href="/contact" className="mt-7 inline-flex rounded-md bg-[#0B2545] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-blue-700">
+              Contact Our Experts
+            </Link>
           </motion.div>
 
         </div>

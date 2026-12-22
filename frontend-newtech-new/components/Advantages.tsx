@@ -3,24 +3,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
-const testimonials = [
-  {
-    text: "Fine finished tank quality is top-notch and the service was exceptional.",
-    author: "Sushant Rai",
-  },
-  {
-    text: "Best supply and service of water tanks. Timely delivery, professional and supportive staff, and excellent tank quality.",
-    author: "Deepak Sharma",
-  },
-  {
-    text: "Highly technical team with a smooth installation experience.",
-    author: "Akhilesh Shah",
-  },
-  {
-    text: "We have installed multiple tanks over the last two years and are very happy with the service and installation.",
-    author: "Vikas Kamboj",
-  }
-];
+import testimonials from "@/data/testimonials.json";
 
 export default function AdvantagesSection() {
   const [current, setCurrent] = useState(0);
@@ -84,8 +67,8 @@ export default function AdvantagesSection() {
           transition={{ duration: 1.5 }}
           className="absolute inset-0 z-0"
         >
-          <Image src="/wp-content/uploads/2024/02/DPS-Tank.jpg" alt="NewTech Steels installed tank" fill className="object-cover" />
-          <div className="absolute inset-0 bg-blue-500/50 mix-blend-multiply"></div>
+          <Image src="/wp-content/uploads/2023/04/IMG_20210307_134409-scaled.jpg" alt="" fill sizes="100vw" className="object-cover" />
+          <div className="absolute inset-0 bg-[#0B2545]/75 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#0B2545]/15 lg:via-[#0B2545]/70 lg:to-[#0B2545]/90" />
         </motion.div>
 
         <motion.div 

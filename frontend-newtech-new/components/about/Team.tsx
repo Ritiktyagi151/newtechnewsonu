@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+﻿import TeamSlider from "./TeamSlider";
 import Link from "next/link";
 import { FaArrowRight, FaBuilding, FaIndustry } from "react-icons/fa";
 
@@ -35,15 +35,7 @@ export default function Team() {
         </div>
 
         <div className="grid overflow-hidden rounded-2xl bg-[#0B2545] shadow-xl shadow-slate-900/10 lg:grid-cols-[1.3fr_1fr]">
-          <figure className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[480px]">
-            <Image
-              src="/wp-content/uploads/2024/04/20240301_131206-Medium.jpg"
-              alt="NewTech Steels team at the company exhibition booth beside a steel storage tank"
-              fill
-              sizes="(min-width: 1344px) 724px, (min-width: 1024px) 56vw, 100vw"
-              className="object-cover"
-            />
-          </figure>
+          <TeamSlider />
 
           <div className="flex flex-col justify-center px-6 py-8 text-white sm:px-10 sm:py-10 xl:px-14">
             <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">Our locations</h3>

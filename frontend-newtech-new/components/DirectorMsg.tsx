@@ -1,5 +1,6 @@
 ﻿"use client";
 import legacyCompany from "@/data/legacyCompany.json";
+import Link from "next/link";
 import React from "react";
 import { motion, Variants } from "framer-motion";
 
@@ -79,7 +80,7 @@ const DirectorMessageH = () => {
                    Atul Khera
                 </p>
                 <p className="text-blue-300 text-[10px] font-semibold uppercase tracking-widest mt-0.5">
-                  Solutions
+                  Founder
                 </p>
               </div>
             </div>
@@ -107,14 +108,21 @@ const DirectorMessageH = () => {
               className="h-0.5 bg-blue-500 mb-5"
             />
 
-           <p className="text-gray-500 text-[13px] leading-relaxed border-l-2 border-blue-400 pl-4 mb-5 italic" dangerouslySetInnerHTML={{ __html: legacyCompany.linkedFounder }} />
+            <p className="text-gray-500 text-[13px] leading-relaxed border-l-2 border-blue-400 pl-4 mb-5 italic">
+              At NewTech Steels, we build grain silos and water tanks for commercial and industrial use.
+              Our range includes zinc aluminium, corrugated and{" "}
+              <Link href="/product/one-stop-shop-for-corrugated-prefabricated-and-galvanized-steel-water-tanks/">
+                galvanized steel tanks
+              </Link>.
+            </p>
 
 <p className="text-gray-400 text-[12px] sm:text-[13px] leading-6 mb-5">
   {legacyCompany.founder[1]}
 </p>
 
 <p className="text-gray-400 text-[12px] sm:text-[13px] leading-6">
-  {legacyCompany.founder.slice(2).join(" ")}
+  Your feedback guides how we improve our products and services. We earn your trust by keeping our promises,
+  doing business honestly and treating everyone with respect.
 </p>
 
             {/* Stats */}

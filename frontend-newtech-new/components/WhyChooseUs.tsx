@@ -38,7 +38,7 @@ const features = [
 
 const WhyChooseUs = () => {
   return (
-    <section className="py-12 bg-black text-white overflow-hidden">
+    <section className="py-12 bg-[#222222] text-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         
         {/* Header Section */}

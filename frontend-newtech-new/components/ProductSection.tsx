@@ -113,8 +113,6 @@ const productData = featuredProducts.map((product) => {
   };
 });
 
-type Product = (typeof productData)[number];
-
 function useInView(margin = "-50px"): [React.RefObject<HTMLDivElement>, boolean] {
   const ref = useRef<HTMLDivElement>(null!);
   const [inView, setInView] = useState(false);
@@ -134,22 +132,6 @@ function useInView(margin = "-50px"): [React.RefObject<HTMLDivElement>, boolean]
 }
 
 const ProductSection = () => {
-  const [selected, setSelected] = useState<Product | null>(null);
-  const [closing, setClosing] = useState(false);
-
-  useEffect(() => {
-    document.body.style.overflow = selected ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [selected]);
-
-  const closeModal = () => setClosing(true);
-  const handleModalAnimEnd = (e: React.AnimationEvent<HTMLDivElement>) => {
-    if (e.currentTarget === e.target && closing) {
-      setSelected(null);
-      setClosing(false);
-    }
-  };
-
   const [labelRef,   labelInView]   = useInView();
   const [headingRef, headingInView] = useInView();
   const [barRef,     barInView]     = useInView();
@@ -161,10 +143,6 @@ const ProductSection = () => {
         @keyframes slide-left     { from{opacity:0;transform:translateX(-80px)} to{opacity:1;transform:translateX(0)} }
         @keyframes slide-right    { from{opacity:0;transform:translateX(80px)}  to{opacity:1;transform:translateX(0)} }
         @keyframes slide-up       { from{opacity:0;transform:translateY(60px)}  to{opacity:1;transform:translateY(0)} }
-        @keyframes slide-up-modal { from{opacity:0;transform:translateY(100%)}  to{opacity:1;transform:translateY(0)} }
-        @keyframes slide-dn-modal { from{opacity:1;transform:translateY(0)}     to{opacity:0;transform:translateY(100%)} }
-        @keyframes fade-in-bg     { from{opacity:0} to{opacity:1} }
-        @keyframes fade-out-bg    { from{opacity:1} to{opacity:0} }
         @keyframes card-in        { from{opacity:0;transform:translateY(30px)}  to{opacity:1;transform:translateY(0)} }
         @keyframes width-grow     { from{width:0px} to{width:80px} }
       `}</style>
@@ -217,32 +195,22 @@ const ProductSection = () => {
             {productData.map((p, i) => (
               <Link
                 key={p.id}
-                href="/products"
+                href={p.url}
                 className="group relative cursor-pointer bg-white border border-gray-100 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 overflow-hidden rounded-sm block"
                 style={{ animation: `card-in 0.5s ease-out ${i * 0.05}s both` }}
-                onClick={(e) => {
-                  const target = e.target as HTMLElement;
-                  const isImageArea = target.closest("[data-image-area]");
-                  if (isImageArea) {
-                    e.preventDefault();
-                    setSelected(p);
-                  }
-                }}
               >
                 <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] group-hover:opacity-[0.05] transition-opacity" />
                 <div className="absolute -inset-0.5 bg-gradient-to-br from-blue-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl" />
 
                 <div
-                  data-image-area="true"
-                  className="relative w-full h-[200px] sm:h-[220px] md:h-[240px] overflow-hidden bg-gray-50 border-b border-gray-50"
-                  onClick={(e) => { e.preventDefault(); setSelected(p); }}
+                  className="relative w-full aspect-[1004/1024] overflow-hidden bg-gray-50 border-b border-gray-50"
                 >
                   <Image
                     src={p.image}
                     alt={p.imageAlt}
                     fill
                     sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-contain"
                     priority={i < 4}
                   />
                   {p.isNew && (
@@ -252,7 +220,7 @@ const ProductSection = () => {
                   )}
                   <div className="absolute inset-0 z-10 bg-[#0B2545]/0 group-hover:bg-[#0B2545]/10 transition-colors duration-300 hidden sm:flex items-center justify-center pointer-events-none">
                     <span className="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 bg-white/95 text-black px-3 sm:px-4 py-1.5 sm:py-2 text-[9px] sm:text-[10px] font-mono tracking-tighter shadow-xl">
-                      QUICK VIEW
+                      VIEW DETAILS
                     </span>
                   </div>
                 </div>
@@ -282,76 +250,6 @@ const ProductSection = () => {
 
         </div>
       </section>
-
-      {/* ── MODAL ── */}
-      {selected && (
-        <div className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div
-            className="absolute inset-0 bg-[#0B2545]/80 backdrop-blur-sm"
-            style={{ animation: closing ? "fade-out-bg 0.3s ease-out both" : "fade-in-bg 0.3s ease-out both" }}
-            onClick={closeModal}
-          />
-          <div
-            className="relative w-full sm:max-w-4xl bg-white shadow-2xl flex flex-col md:flex-row overflow-hidden"
-            style={{
-              maxHeight: "92dvh",
-              animation: closing
-                ? "slide-dn-modal 0.35s cubic-bezier(0.22,1,0.36,1) both"
-                : "slide-up-modal 0.35s cubic-bezier(0.22,1,0.36,1) both",
-            }}
-            onAnimationEnd={handleModalAnimEnd}
-          >
-            <button
-              onClick={closeModal}
-              className="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 w-8 h-8 flex items-center justify-center bg-gray-100 hover:bg-gray-200 rounded-full text-sm hover:rotate-90 transition-all"
-            >
-              ✕
-            </button>
-            <div className="sm:hidden absolute top-2 left-1/2 -translate-x-1/2 w-10 h-1 bg-gray-300 rounded-full z-30" />
-
-            <div className="relative w-full h-[220px] sm:h-[280px] md:h-auto md:w-1/2 md:min-h-[440px] md:self-stretch flex-shrink-0 overflow-hidden">
-              <Image
-                src={selected.image}
-                alt={selected.imageAlt}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
-                priority
-              />
-            </div>
-
-            <div className="p-5 sm:p-8 md:p-10 lg:p-12 flex-1 overflow-y-auto overscroll-contain">
-              <span className="text-[#2563eb] font-mono text-[9px] sm:text-[10px] tracking-[4px] uppercase mb-3 sm:mb-4 block">
-                Engineered Storage Solution
-              </span>
-              <Link href="/products">
-                <h2
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-                  className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#111] leading-none mb-3 sm:mb-6 hover:text-blue-500 transition-colors cursor-pointer"
-                >
-                  {selected.name}
-                </h2>
-              </Link>
-              <p className="text-gray-500 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-8">
-                {selected.desc}
-              </p>
-              <div className="grid grid-cols-2 gap-2 sm:gap-4 mb-4 sm:mb-8">
-                {selected.specs.map((s) => (
-                  <div key={s.lbl} className="bg-gray-50 p-2.5 sm:p-4 border-l-2 border-[#2563eb]">
-                    <div className="text-[#2563eb] font-bold text-xs sm:text-lg leading-snug">{s.val}</div>
-                    <div className="text-[7px] sm:text-[8px] uppercase tracking-widest text-gray-400 mt-1">{s.lbl}</div>
-                  </div>
-                ))}
-              </div>
-              <Link href={selected.url}>
-                <button className="w-full bg-[#12395F] text-white py-3 sm:py-4 text-[9px] sm:text-[10px] font-mono tracking-[3px] sm:tracking-[4px] uppercase hover:text-blue-500 transition-colors">
-                  Enquire Now →
-                </button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 };

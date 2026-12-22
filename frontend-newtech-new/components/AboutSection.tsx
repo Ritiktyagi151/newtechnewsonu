@@ -1,6 +1,6 @@
 ﻿"use client";
 import Image from "next/image";
-import legacyCompany from "@/data/legacyCompany.json";
+import Link from "next/link";
 import { motion, Variants } from "framer-motion";
 
 const projectPhotos = [
@@ -72,17 +72,24 @@ const AboutSection = () => {
             viewport={{ once: false, amount: 0.8 }}
           >
             <p className="text-gray-500 font-bold text-sm leading-relaxed mb-6 uppercase tracking-wider italic border-l-4 border-blue-500 pl-4">
-  {legacyCompany.intro[0]}
-</p>
+              At NewTech Steels, our team brings over six years of experience to designing,
+              manufacturing and installing water tanks and grain silos.
+            </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-gray-400 text-[13px] leading-7 font-medium">
               <div className="space-y-4">
                 <p>
-                 {legacyCompany.intro[1]}
+                  We build bolted steel tanks in Delhi NCR and supply zinc aluminium panels
+                  and PVC liners to suit your storage needs.
                 </p>
               </div>
               <div className="space-y-4">
-                <p dangerouslySetInnerHTML={{ __html: legacyCompany.linkedIntro }} />
+                <p>
+                  We design tanks for firefighting, wastewater treatment and{" "}
+                  <Link href="/product/industrial-ro-or-dm-water-storage-tanks/">
+                    industrial RO and DM water storage
+                  </Link>.
+                </p>
               </div>
             </div>
 

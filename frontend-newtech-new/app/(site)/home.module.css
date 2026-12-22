@@ -1,0 +1,10 @@
+.home h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  line-height: 1.12;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.home h2 span {
+  font-size: inherit;
+}

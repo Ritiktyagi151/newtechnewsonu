@@ -1,0 +1,104 @@
+[
+  {
+    "location": "Andhra Pradesh",
+    "capacity": "900 KL",
+    "name": "Fire Water Storage Tank",
+    "image": "/wp-content/uploads/2026/07/Andhra-Pradesh-%E2%80%93-900-KL-Fire-Water-Storage-Tank-1-1-1024x683.jpg"
+  },
+  {
+    "location": "Himachal Pradesh",
+    "capacity": "100 KL",
+    "name": "Irrigation Water Storage Tank",
+    "image": "/wp-content/uploads/2026/07/Himachal-Pradesh-%E2%80%93-100-KL-Irrigation-Water-Storage-Tank--1024x683.jpg"
+  },
+  {
+    "location": "Assam",
+    "capacity": "30 KL",
+    "name": "Elevated Water Supply Tank",
+    "image": "/wp-content/uploads/2026/07/Assam-30-KL-Elevated-Water-Supply-Tank--1024x683.jpg"
+  },
+  {
+    "location": "Vadodara",
+    "capacity": "250 KL",
+    "name": "Fire Fighting Water Storage Tank",
+    "image": "/wp-content/uploads/2026/07/Vadodara-%E2%80%93-250-KL-Fire-Fighting-Water-Storage-Tank--1024x683.jpg"
+  },
+  {
+    "location": "Haridwar",
+    "capacity": "200 KL",
+    "name": "Fire Fighting Water Storage Tank",
+    "image": "/wp-content/uploads/2026/07/Haridwar-%E2%80%93-200-KL-Fire-Fighting-Water-Storage-Tank-1024x683.jpg"
+  },
+  {
+    "location": "Bhubaneswar",
+    "capacity": null,
+    "name": "Multi-Application Water Storage Tanks",
+    "image": "/wp-content/uploads/2026/07/Bhubaneswar-Multi-Application-Water-Storage-Tanks--1024x683.jpg"
+  },
+  {
+    "location": "West Bengal",
+    "capacity": "525 KL",
+    "name": "Fire Fighting Water Storage Tank",
+    "image": "/wp-content/uploads/2026/07/West-Bengal-%E2%80%93-525-KL-Fire-Fighting-Water-Storage-Tank--1024x683.jpg"
+  },
+  {
+    "location": "Mandi",
+    "capacity": "20 KL",
+    "name": "Raw Water Storage Tank",
+    "image": "/wp-content/uploads/2026/07/Mandi-%E2%80%93-20-KL-Raw-Water-Storage-Tank-1024x683.jpg"
+  },
+  {
+    "location": "Gujarat",
+    "capacity": "750 KL",
+    "name": "Fire Fighting Water Storage Tank",
+    "image": "/wp-content/uploads/2026/07/Gujarat-%E2%80%93-750-KL-Fire-Fighting-Water-Storage-Tank--1024x683.jpg"
+  },
+  {
+    "location": "Silvassa",
+    "capacity": "150 KL",
+    "name": "Raw Water Storage Tank",
+    "image": "/wp-content/uploads/2026/07/Silvassa-%E2%80%93-150-KL-Raw-Water-Storage-Tank--1024x683.jpg"
+  },
+  {
+    "location": "Chennai",
+    "capacity": "20 KL",
+    "name": "Elevated Terrace Water Supply Tank",
+    "image": "/wp-content/uploads/2026/07/Chennai-%E2%80%93-20-KL-Elevated-Terrace-Water-Supply-Tank-1024x683.jpg"
+  },
+  {
+    "location": "Delhi",
+    "capacity": "83 KL",
+    "name": "Domestic Water Storage Tank",
+    "image": "/wp-content/uploads/2026/07/Delhi-1024x683.png"
+  },
+  {
+    "location": "Madhya Pradesh",
+    "capacity": "100 KL",
+    "name": "Domestic Water Storage Tank",
+    "image": "/wp-content/uploads/2026/07/Madhya-Pradesh-%E2%80%93-100-KL-Domestic-Water-Storage-Tank-1024x683.jpg"
+  },
+  {
+    "location": "Kolkata",
+    "capacity": "287 KL",
+    "name": "Fire Fighting Water Storage Tank",
+    "image": "/wp-content/uploads/2026/07/Kolkata-%E2%80%93-287-KL-Fire-Fighting-Water-Storage-Tank-1024x683.jpg"
+  },
+  {
+    "location": "Ahmedabad",
+    "capacity": "500 KL",
+    "name": "Raw Water Storage Tank",
+    "image": "/wp-content/uploads/2026/07/Ahmedabad-500-KL-Raw-Water-Storage-Tank-1024x683.jpg"
+  },
+  {
+    "location": "Paro, Bhutan",
+    "capacity": "50 KL",
+    "name": "Water Supply Tank",
+    "image": "/wp-content/uploads/2026/07/Paro-Bhutan-50-KL-Water-Supply-Tank--1024x683.jpg"
+  },
+  {
+    "location": "Panipat",
+    "capacity": "500 KL",
+    "name": "STP Water Storage Tank",
+    "image": "/wp-content/uploads/2026/07/Panipat-500-KL-STP-Water-Storage-Tank--1024x683.jpg"
+  }
+]
