@@ -78,19 +78,20 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      { source: '/products/', destination: '/product/', permanent: true },
       { source: '/contact.php', destination: '/contact', permanent: true },
       { source: '/career.php', destination: '/career', permanent: true },
       { source: '/about.php', destination: '/about', permanent: true },
       { source: '/gallery.php', destination: '/gallery', permanent: true },
-      { source: '/blog-4.php', destination: '/blogs', permanent: true },
-      { source: '/blog.php', destination: '/blogs', permanent: true },
+      { source: '/blog-4.php', destination: '/blog/', permanent: true },
+      { source: '/blog.php', destination: '/blog/', permanent: true },
 
       { source: '/index.php', destination: '/', permanent: true },
       { source: '/index', destination: '/', permanent: true },
       { source: '/digital-marketing-agency', destination: '/', permanent: true },
       { source: '/get-quote', destination: '/', permanent: true },
       { source: '/', has: [{ type: 'query', key: 'trk', value: 'public_post-text' }], destination: '/', permanent: true },
-      { source: '/blog-6.php', destination: '/blogs', permanent: true },
+      { source: '/blog-6.php', destination: '/blog/', permanent: true },
     ];
   },
 };

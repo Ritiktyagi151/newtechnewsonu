@@ -9,10 +9,23 @@ export type LegacyRecord = {
   twitterTitle: string; twitterDescription: string; twitterImage: string; noindex: boolean;
 };
 
-const records: LegacyRecord[] = source.records;
+const records: LegacyRecord[] = source.records.map((record) => {
+  if (record.type !== "post" && !record.product) return record;
+  const canonical = "https://newtechsteels.com" + record.url;
+  if (record.url === "/fusion-bond-epoxy-tank/") {
+    // The archived SEO fields and schema describe the silos page.
+    return {
+      ...record, canonical, schema: [], seoTitle: record.title, seoDescription: "",
+      ogTitle: record.title, ogDescription: "", ogImage: record.image,
+      twitterTitle: record.title, twitterDescription: "", twitterImage: record.image,
+    };
+  }
+  return record.canonical === canonical ? record : { ...record, canonical };
+});
 const paths = new Map<string, LegacyRecord>();
-// WordPress resolves an exact page URI before a post with the same slug.
-for (const record of [...records].sort((a, b) => Number(a.type === "page") - Number(b.type === "page"))) {
+// The aluminium water tank article also has a page copy at the same URL.
+// Keep the post and its blog navigation at the original permalink.
+for (const record of [...records].sort((a, b) => Number(a.type === "post") - Number(b.type === "post"))) {
   paths.set(record.url, record);
 }
 

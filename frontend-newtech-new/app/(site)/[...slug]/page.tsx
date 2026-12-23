@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import BlogContent from "@/components/blog/BlogContent";
 import BlogsPageClient from "@/components/blog/BlogsPageClient";
 import Sidebar from "@/components/blog/Sidebar";
-import ProductListingClient from "@/components/products/ProductListingClient";
 import ProductDetailClient from "@/components/products/ProductDetailClient";
 import ProductsPageClient from "@/components/products/ProductsPageClient";
 import LegacyBlogCategoryClient from "@/components/blog/LegacyBlogCategoryClient";
@@ -99,19 +98,16 @@ export default async function DynamicPage({ params }: { params: Promise<{ slug: 
   }
 
   const shortcut = slug.length === 1 ? slug[0] : "";
-  const categoryShortcut = shortcut.startsWith("products-") ? shortcut.slice(9) : "";
-  const shortcutPath = productShortcut(shortcut);
-  const record = findLegacyRecord(path === "/new/" ? "/" : path)
-    ?? (shortcutPath ? findLegacyRecord(shortcutPath) : undefined);
-  if (categoryShortcut && record?.product) {
-    const items = migratedProducts.filter((item) => item._id === record.id);
-    return <ProductListingClient categorySlug={categoryShortcut} initialProducts={items}
-      category={{ name: record.title, image: record.image }} />;
-  }
+  const record = findLegacyRecord(path === "/new/" ? "/" : path);
   if (!record) {
-    const blog = slug.length === 1 && slug[0].startsWith("blogs-")
-      ? legacyPosts.find((post) => post.slug === slug[0].slice(6)) : undefined;
-    return blog ? <Article record={blog} /> : notFound();
+    const target = productShortcut(shortcut)
+      ?? (shortcut.startsWith("products-")
+        ? migratedProducts.find((item) => item.slug === shortcut.slice(9))?.url
+        : shortcut.startsWith("blogs-")
+          ? legacyPosts.find((post) => post.slug === shortcut.slice(6))?.url
+          : undefined);
+    if (target) permanentRedirect(target);
+    return notFound();
   }
 
   const product = migratedProducts.find((item) => item._id === record.id);

@@ -298,11 +298,10 @@ def main():
 
         save_json("legacyPublic.json", public)
         cards = sorted(records, key=lambda record: record["date"], reverse=True)
-        pages = {record["url"] for record in records if record["type"] == "page"}
         save_json("legacyCards.json", {
             "blogs": [{
                 "_id": record["id"], "slug": record["slug"],
-                "url": f'/blogs-{record["slug"]}/' if record["url"] in pages else record["url"],
+                "url": record["url"],
                 "title": record["title"], "image": record["image"], "imageAlt": record["imageAlt"],
                 "customDate": record["date"], "createdAt": record["date"],
                 "category": next((term["name"] for term in record["terms"] if term["taxonomy"] == "category"), ""),
@@ -317,8 +316,11 @@ def main():
             "blogCategories": [{"url": path, "name": term["name"]} for path, term in archive_paths.items()
                                if term["taxonomy"] == "category" and path == term["url"]],
         })
+        detail_paths = {r["url"] for r in records if not r["noindex"] and
+                        (r["type"] == "post" or (r["type"] == "page" and r["product"]))}
         indexable = {record["url"] for record in records
                      if not record["noindex"] and record["canonical"] == SITE + record["url"]}
+        indexable.update(detail_paths)
         indexable.update(path for path in sitemap_paths if path in archive_paths)
         xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -341,7 +343,7 @@ def main():
             titles.update((path, term["name"]) for path, term in archive_paths.items())
             titles["/"] = "Home"
             links = "\n".join(f'        <li><a href="{html.escape(path, quote=True)}">{html.escape(titles.get(path, path))}</a></li>'
-                              for path in sitemap_paths)
+                              for path in sorted(set(sitemap_paths) | detail_paths))
             current = html_sitemap.read_text(encoding="utf-8")
             updated = re.sub(r"<ul>.*?</ul>", lambda _: "<ul>\n" + links + "\n      </ul>", current, count=1, flags=re.S)
             if current != updated:

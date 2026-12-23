@@ -7,10 +7,12 @@ import Image from "next/image";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import InquiryModal from "../modals/InquiryModal";
 import ProductSearch from "./ProductSearch";
+import SocialLinks from "./SocialLinks";
+import { frontendProductLinks } from "@/data/legacyCards";
 import { productCategories } from "@/data/siteContent";
 import { 
-  FaPhoneAlt, FaEnvelope, FaFacebookF, FaBars, FaTimes,
-  FaChevronDown, FaLinkedinIn, FaYoutube
+  FaPhoneAlt, FaEnvelope, FaBars, FaTimes,
+  FaChevronDown
 } from "react-icons/fa";
 
 import {
@@ -46,10 +48,16 @@ function ProductIcon({ slug }: { slug: string }) {
   );
 }
 
-const pageLinks = [
+const topLinks = [
   { label: "Exhibition & Events", href: "/exhibition-events/" },
-  { label: "Blog", href: "/blogs" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Completed Projects", href: "/project/" },
   { label: "Career", href: "/career/" },
+];
+
+const pageLinks = [
+  { label: "Industries", href: "/industries" },
+  { label: "Blog", href: "/blog/" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -57,6 +65,7 @@ const mobileLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   ...pageLinks,
+  ...topLinks,
 ];
 
 const Navbar = () => {
@@ -93,18 +102,21 @@ const Navbar = () => {
     <header className="w-full fixed top-0 left-0 z-[100] font-sans">
       {/* --- TOP BAR --- */}
       <div className={`${isHome ? "bg-transparent" : "bg-[#0B2545]/60"} text-white px-6 hidden lg:block border-b border-white/10 transition-all duration-500 ease-in-out overflow-hidden ${
-        isScrolled ? "h-0 opacity-0 border-none" : "h-[45px] py-3 opacity-100"
+        isScrolled ? "h-0 opacity-0 border-none" : "h-[45px] py-2.5 opacity-100"
       }`}>
-        <div className="max-w-7xl mx-auto flex justify-between items-center text-[12px] opacity-80 uppercase tracking-widest font-bold">
-          <div className="flex gap-8 ml-10">
+        <div className="max-w-7xl mx-auto flex justify-between items-center text-[11px] xl:text-[12px] uppercase xl:tracking-widest font-bold">
+          <div className="flex gap-4 xl:gap-8 xl:ml-10">
           <Link href="tel:+919205066671" className="flex items-center gap-2 hover:text-blue-500 transition"><FaPhoneAlt className="text-blue-500"/>+91 92050 66671</Link>
             <Link href="mailto:info@newtechsteels.com" className="flex items-center gap-2 hover:text-blue-500 transition"><FaEnvelope className="text-blue-500"/> info@newtechsteels.com</Link>
           </div>
-          <div className="flex gap-5 text-lg">
-            <Link href="https://facebook.com" target="_blank"><FaFacebookF className="text-[#1877F2] hover:opacity-80 transition-opacity cursor-pointer" /></Link>
-            <Link href="https://linkedin.com" target="_blank"><FaLinkedinIn className="text-[#0A66C2] hover:opacity-80 transition-opacity cursor-pointer" /></Link>
-            <Link href="https://youtube.com" target="_blank"><FaYoutube className="text-[#FF0000] hover:opacity-80 transition-opacity cursor-pointer" /></Link>
-          </div>
+          <nav aria-label="Quick links" className="ml-auto mr-4 xl:mr-10 flex items-center gap-3 xl:gap-7 whitespace-nowrap xl:tracking-wide">
+            {topLinks.map(({ label, href }) => (
+              <Link key={href} href={href} onClick={closeMenus} className="transition-colors hover:text-blue-400">
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <SocialLinks />
         </div>
       </div>
 
@@ -134,7 +146,7 @@ const Navbar = () => {
             </Link>
           </motion.div>
 
-          <div className="hidden xl:flex gap-4 2xl:gap-5 items-center font-black text-[13px] 2xl:text-[14px] tracking-wide text-white uppercase whitespace-nowrap">
+          <div className="hidden xl:flex gap-6 2xl:gap-8 items-center font-black text-[15px] 2xl:text-base tracking-wide text-white uppercase whitespace-nowrap">
             <Link href="/" className="hover:text-blue-500 transition-colors">HOME</Link>
             <Link href="/about" className="hover:text-blue-500 transition-colors">ABOUT</Link>
             <div onMouseEnter={() => setShowProducts(true)} className="flex items-center gap-1 cursor-pointer hover:text-blue-500 transition-colors py-2 uppercase">
@@ -180,7 +192,7 @@ const Navbar = () => {
                 {categories.map((item) => (
                   <Link
                     key={item.slug}
-                    href={`/products-${item.slug}`}
+                    href={frontendProductLinks[item.slug]}
                     onClick={closeMenus}
                     className="group flex min-h-20 items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-white transition-colors hover:border-blue-400 hover:bg-blue-500/15 focus-visible:outline-blue-300 xl:px-4"
                   >
@@ -253,7 +265,7 @@ const Navbar = () => {
                         {categories.map((cat, idx) => (
                             <Link 
                             key={idx} 
-                  href={`/products-${cat.slug}`} 
+                  href={frontendProductLinks[cat.slug]}
                             onClick={closeMenus}
                             className="flex items-center gap-3 p-3 bg-white/5 rounded-lg text-white text-sm font-semibold leading-snug"
                           >
@@ -273,6 +285,7 @@ const Navbar = () => {
               transition={{ delay: 0.6 }}
               className="p-6 bg-[#12395F]"
             >
+              <div className="mb-4 flex justify-center"><SocialLinks /></div>
               <button 
                 onClick={() => { setIsPopupOpen(true); setIsMenuOpen(false); }}
                 className="w-full bg-blue-600 text-white font-black py-4 rounded-sm tracking-widest uppercase text-xs shadow-lg shadow-blue-600/20"

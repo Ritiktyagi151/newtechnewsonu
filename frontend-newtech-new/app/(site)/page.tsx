@@ -28,12 +28,12 @@ export default function Home() {
       <AboutSection />
       <ProductSection />
       <DirectorMessageH />
+      <Partners />
       <SShapeTimeline />
       <MissionVision />
       <TeamSection />
       <CompletedProjects />
       <Advantages />
-      <Partners />
       <TestimonialVideos />
       <WhyChooseUs />
       <BlogSlider />

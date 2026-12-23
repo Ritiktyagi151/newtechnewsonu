@@ -1,6 +1,6 @@
 "use client";
 import legacyCompany from "@/data/legacyCompany.json";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 
 // ── MOBILE SLIDE TEXT CONFIG (NewTech Steels) ──
 const mobileSlideTexts = [
@@ -26,12 +26,17 @@ const mobileSlideTexts = [
 
 const Hero = () => {
   const [isMobile, setIsMobile] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
+    const mobile = window.matchMedia("(max-width: 767px)");
+    setIsMobile(mobile.matches);
+    const onChange = () => {
+      setIsMobile(mobile.matches);
+      videoRef.current?.load();
+    };
+    mobile.addEventListener("change", onChange);
+    return () => mobile.removeEventListener("change", onChange);
   }, []);
 
   const slide = mobileSlideTexts[0];
@@ -80,9 +85,9 @@ const Hero = () => {
         <h1 className="sr-only">NewTech Steels Industries Private Limited</h1>
         {/* Responsive landing page video */}
         <video
-          key={isMobile ? "portrait" : "wide"}
+          ref={videoRef}
           autoPlay muted loop playsInline
-          poster={legacyCompany.factoryImage}
+          preload="auto"
           aria-label="NewTech Steels industrial storage solutions"
           className="absolute inset-0 z-[1] w-full h-full object-cover"
         >

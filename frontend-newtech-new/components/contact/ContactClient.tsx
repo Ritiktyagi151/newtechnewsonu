@@ -210,7 +210,7 @@ export default function ContactClient() {
               <button type="submit" disabled={submitState === "saving"} className="w-full py-4 md:py-5 bg-blue-500 font-black uppercase tracking-[3px] text-sm hover:bg-white hover:text-black transition-all duration-500 flex items-center justify-center gap-4 group disabled:opacity-70 disabled:cursor-not-allowed">
                 Send Detailed Request <FaPaperPlane className="group-hover:translate-x-2 transition-transform" />
               </button>
-              <Link href="/products/" className="w-full py-4 md:py-5 border border-blue-500 text-blue-500 font-black uppercase tracking-[3px] text-sm hover:bg-blue-500 hover:text-white transition-all duration-500 text-center">
+              <Link href="/product/" className="w-full py-4 md:py-5 border border-blue-500 text-blue-500 font-black uppercase tracking-[3px] text-sm hover:bg-blue-500 hover:text-white transition-all duration-500 text-center">
                 View Products
               </Link>
             </div>

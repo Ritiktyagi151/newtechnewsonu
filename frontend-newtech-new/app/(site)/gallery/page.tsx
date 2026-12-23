@@ -1,6 +1,14 @@
+import dimensions from "./dimensions.json";
 import { findLegacyRecord, getLegacySeo } from "@/data/legacyContent";
 import Image from "next/image";
 import { getSeoMetadataByPath } from "@/lib/seo";
+
+const imageSizes: Record<string, number[]> = dimensions;
+
+function gallerySize(src: string) {
+  const [width, height] = imageSizes[src] ?? [800, 600];
+  return { width, height };
+}
 
 const factoryGallery = [
   {
@@ -76,20 +84,21 @@ export default function GalleryPage() {
     <main className="bg-[#0B2545] text-white overflow-hidden">
       <section className="relative isolate min-h-[88vh] flex items-end">
         <Image
-          src="/wp-content/uploads/2024/02/DPS-Tank.jpg"
+          src="/wp-content/uploads/2025/06/IMG_1573.webp"
           alt="NewTech Steels storage tank installation"
           fill
           priority
-          className="object-cover"
+          sizes="100vw"
+          className="object-cover object-[65%_45%]"
         />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(249,115,22,0.28),transparent_35%),linear-gradient(180deg,rgba(0,0,0,0.25),rgba(0,0,0,0.88))]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/35 to-transparent" />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-20 md:py-28">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 pt-28 md:pt-36 lg:pt-48 pb-14 md:pb-16">
           <div className="max-w-4xl">
             <p className="text-[11px] uppercase tracking-[0.45em] text-blue-300 mb-5 font-black">
               Factory Gallery
             </p>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black uppercase leading-[0.9] tracking-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase leading-[1.05] tracking-tight">
               Engineered Storage.
               <br />
               Built For Your Project.
@@ -138,7 +147,7 @@ export default function GalleryPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 items-start lg:grid-cols-2 gap-6">
             {factoryGallery.map((factory, index) => (
               <article
                 key={factory.id}
@@ -147,20 +156,14 @@ export default function GalleryPage() {
                 }`}
               >
                 <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${factory.accent}`} />
-                <div className={`grid ${index === 0 ? "lg:grid-cols-[1.3fr_0.9fr]" : "md:grid-cols-[1.1fr_0.9fr]"} gap-0`}>
-        <div className="relative min-h-[320px] md:min-h-[380px]">
-                <img
-                  src={factory.image}
-                      alt={`${factory.name} gallery image`}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/15 to-transparent" />
-                    <div className="absolute left-6 bottom-6">
-                      <p className="text-6xl md:text-8xl font-black text-white/20 leading-none">
-                        {factory.id}
-                      </p>
-                    </div>
-                  </div>
+                <div className={index === 0 ? "grid items-center lg:grid-cols-2" : ""}>
+                  <Image
+                    {...gallerySize(factory.image)}
+                    sizes="(min-width: 1280px) 608px, (min-width: 1024px) 50vw, 100vw"
+                    src={factory.image}
+                    alt={factory.name}
+                    className="block h-auto w-full"
+                  />
 
                   <div className="p-7 md:p-9 flex flex-col justify-between">
                     <div>
@@ -213,24 +216,22 @@ export default function GalleryPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[180px] md:auto-rows-[220px] gap-4">
+          <div className="columns-2 gap-4 md:columns-3 xl:columns-4">
             {photoStrip.map((image, index) => (
               <a
                 href={image.href || image.src}
                 key={`${image.src}-${index}`}
-                className={`relative overflow-hidden border border-white/10 bg-white/5 ${
-                  index === 0 || index === 5 ? "md:col-span-2 md:row-span-2" : ""
-                }`}
+                className="mb-4 block break-inside-avoid border border-white/10"
               >
                 <Image
-                  fill
-                  sizes="(max-width: 767px) 50vw, 33vw"
+                  {...gallerySize(image.href || image.src)}
+                  sizes="(max-width: 767px) 50vw, (max-width: 1279px) 33vw, 296px"
                   src={image.href || image.src}
                   alt={image.alt}
                   loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                  className="block h-auto w-full"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+
               </a>
             ))}
           </div>

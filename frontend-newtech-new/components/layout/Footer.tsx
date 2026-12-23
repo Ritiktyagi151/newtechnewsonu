@@ -1,7 +1,8 @@
 ﻿import legacyCompany from "@/data/legacyCompany.json";
 import Link from "next/link";
 import Image from "next/image";
-import { FaFacebookF, FaYoutube, FaLinkedin, FaTwitter, FaInstagram, FaChevronRight, FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
+import SocialLinks from "./SocialLinks";
+import { FaChevronRight, FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 
 const productLinks = [
   { label: "Grain Storage Silos", href: "/product/silos-storage-tank-manufacturer/" },
@@ -14,34 +15,13 @@ const productLinks = [
 const importantLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
+  { label: "Industries", href: "/industries" },
   { label: "Exhibition & Events", href: "/exhibition-events/" },
   { label: "Career", href: "/career/" },
-  { label: "Blog", href: "/blogs" },
+  { label: "Blog", href: "/blog/" },
   { label: "Contact", href: "/contact" },
   { label: "Gallery", href: "/gallery" },
 ];
-const socialLinks = [
-  { label: "Facebook", href: "https://www.facebook.com/newtechsteelsgzb", icon: FaFacebookF, color: "#1877F2" },
-  { label: "Twitter", href: "https://x.com/infonewtec34282", icon: FaTwitter, color: "#1DA1F2" },
-  { label: "YouTube", href: "https://www.youtube.com/@newtechsteels/featured", icon: FaYoutube, color: "#FF0000" },
-  { label: "Instagram", href: "https://www.instagram.com/newtech.steels/", icon: FaInstagram, color: "#2563eb" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/newtech-steels-860bab285", icon: FaLinkedin, color: "#0A66C2" },
-];
-
-function SocialLinks({ boxed = false }: { boxed?: boolean }) {
-  return (
-    <div className={boxed ? "flex flex-wrap gap-3" : "flex gap-6"}>
-      {socialLinks.map(({ label, href, icon: Icon, color }) => (
-        <a key={label} href={href} aria-label={label} target="_blank" rel="noopener noreferrer"
-          className="rounded-sm transition-opacity hover:opacity-80"
-          style={boxed ? { backgroundColor: color, padding: 12 } : { color }}>
-          <Icon size={boxed ? 14 : 19} />
-        </a>
-      ))}
-    </div>
-  );
-}
-
 const Footer = () => {
   return (
     <footer className="bg-[#242424] text-white pt-16 font-sans border-t border-white/50">
@@ -63,12 +43,12 @@ const Footer = () => {
           <h3 className="text-xl font-bold uppercase tracking-widest border-l-4 border-blue-500 pl-3">
             Useful Links
           </h3>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-2 gap-2">
             {importantLinks.map(({ label, href }) => (
               <Link
                 key={href}
                 href={href}
-                className="border border-gray-700 px-4 py-2 text-[11px] font-bold uppercase tracking-wider hover:bg-blue-600 hover:border-blue-600 transition-all"
+                className="flex min-h-11 items-center justify-center border border-gray-700 px-1 py-2 text-center text-[11px] leading-tight font-bold uppercase tracking-wide hover:bg-blue-600 hover:border-blue-600 transition-colors"
               >
                 {label}
               </Link>
@@ -149,12 +129,10 @@ const Footer = () => {
             </span>
           </div>
 
-          <SocialLinks />
-
           <div className="text-[11px] text-gray-400 uppercase tracking-widest">
             Developed By{" "}
-            <Link href="https://jaikvik.com" target="_blank" className="text-blue-500 hover:underline">
-              Jaikvik Technology India Pvt Ltd
+            <Link href="https://www.jaiviktechnology.com/" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">
+              Jaivik Technology India Pvt Ltd
             </Link>
           </div>
         </div>
